@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152f">
+<title>DriveUp | مدرسة السياقة الرقمية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--bg:#100f22;--panel:#1d1b38;--panel2:#262346;--purple:#8b6cff;--orange:#ffad69;--mint:#69e0c0;--white:#f8f7ff;--muted:#aaa6c7;--line:#39365b}
+*{box-sizing:border-box}body{margin:0;font-family:'Cairo',sans-serif;color:var(--white);background:var(--bg);padding-bottom:92px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 15% 15%,#34245d 0,transparent 38%),radial-gradient(ellipse at 90% 70%,#1d4050 0,transparent 34%),linear-gradient(145deg,#100f22,#17152f 60%,#101e2b)}
+.ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}.orb{position:absolute;border-radius:50%;filter:blur(3px);opacity:.22;animation:float 12s ease-in-out infinite}.orb.one{width:220px;height:220px;background:#8b6cff;top:8%;left:-90px}.orb.two{width:180px;height:180px;background:#ffad69;right:-70px;top:48%;animation-delay:-5s}@keyframes float{50%{transform:translate(35px,-25px) scale(1.12)}}
+header{max-width:1100px;margin:auto;padding:18px 4%;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:900;font-size:27px;letter-spacing:-1px}.logo span{color:var(--orange)}.pill{border:1px solid var(--line);background:#ffffff0c;color:var(--white);border-radius:30px;padding:8px 13px;font-family:inherit}
+.wrap{width:min(1060px,92%);margin:auto}.hero{position:relative;overflow:hidden;border:1px solid #ffffff18;border-radius:30px;padding:30px 25px;background:linear-gradient(120deg,#392b70eF,#5540a5d9 58%,#245c69d9);box-shadow:0 24px 65px #08071680}
+.hero:after{content:"";position:absolute;width:270px;height:270px;border:2px dashed #ffffff35;border-radius:50%;left:-75px;top:-115px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff06}.hero-content{position:relative;z-index:1;max-width:620px}.eyebrow{font-size:12px;color:#e8dcff;background:#ffffff19;padding:6px 12px;border-radius:30px;display:inline-block}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.45;margin:14px 0 8px;font-weight:900}.hero p{color:#e2dcf8;line-height:1.9;font-size:14px;margin:0 0 20px}.primary{background:linear-gradient(110deg,var(--orange),#ffd09c);color:#32234d;border:0;border-radius:14px;padding:12px 20px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 9px 25px #ffad6930}.secondary{background:#ffffff10;border:1px solid #ffffff25;color:white;border-radius:13px;padding:10px 15px;font-family:inherit;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:-20px 14px 28px;position:relative;z-index:2}.stat{background:#211f3cf2;border:1px solid #ffffff13;border-radius:18px;text-align:center;padding:13px 5px;box-shadow:0 14px 28px #08071670;backdrop-filter:blur(12px)}.stat strong{display:block;color:var(--orange);font-size:22px}.stat small{font-size:10px;color:var(--muted)}
+.section{margin:28px 0}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section-title h2{font-size:19px;margin:0}.section-title span{font-size:11px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.card{background:linear-gradient(145deg,#252244,#1b1a34);border:1px solid #ffffff13;border-radius:21px;padding:17px;min-height:140px;cursor:pointer;transition:.25s;box-shadow:0 12px 26px #08071635}.card:hover{transform:translateY(-5px);border-color:#8b6cff88}.icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:#8b6cff22;margin-bottom:12px}.card h3{font-size:14px;margin:0 0 5px}.card p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.road{height:130px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(180deg,#3c5970,#19283d 58%,#22203c);border:1px solid #ffffff20}.road:before{content:"";position:absolute;width:120%;height:85px;left:-10%;bottom:-35px;background:#34364b;transform:perspective(100px) rotateX(8deg);border-top:3px solid #89909c}.road:after{content:"";position:absolute;left:50%;height:90px;bottom:0;border-left:5px dashed #ffe5a6;animation:roadline 1.2s linear infinite}@keyframes roadline{to{transform:translateY(28px)}}.roadcar{position:absolute;bottom:24px;left:24%;font-size:35px;filter:drop-shadow(0 8px 5px #0008);animation:drive 5s ease-in-out infinite}@keyframes drive{50%{transform:translateX(75px)}}
+.page{display:none;animation:show .25s ease}.page.active{display:block}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel{background:#201e3bf2;border:1px solid #ffffff15;border-radius:24px;padding:19px;box-shadow:0 18px 45px #08071655}.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.series-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.series{border:1px solid #ffffff16;background:linear-gradient(140deg,#29264b,#1c1a35);color:white;border-radius:17px;padding:14px;text-align:right;font-family:inherit;cursor:pointer;transition:.2s}.series:hover{border-color:var(--purple);transform:translateY(-2px)}.series b{display:block;font-size:14px}.series small{color:var(--muted);font-size:10px}.series .num{float:left;color:var(--orange);font-size:19px;font-weight:900}
+.exam-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:15px}.progress{height:8px;background:#ffffff15;border-radius:20px;overflow:hidden;margin:10px 0 18px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--mint));transition:.25s}.question-no{font-size:12px;color:var(--mint);font-weight:800}.question{font-size:18px;line-height:1.8;margin:10px 0 18px}.answers{display:grid;gap:10px}.answer{width:100%;text-align:right;padding:13px 14px;border:1px solid #ffffff18;background:#ffffff08;color:white;border-radius:14px;font-family:inherit;cursor:pointer;line-height:1.7;transition:.2s}.answer:hover{border-color:var(--purple);background:#8b6cff15}.answer.correct{background:#1c5949;border-color:#69e0c0}.answer.wrong{background:#612d43;border-color:#ff8798}.answer:disabled{cursor:default}.feedback{min-height:30px;margin:12px 0;color:var(--mint);font-size:12px;line-height:1.8}.exam-actions{display:flex;gap:9px;flex-wrap:wrap}.exam-actions button{flex:1;min-width:120px}
+.result{text-align:center;padding:25px 12px}.result .big{font-size:54px;font-weight:900;color:var(--orange)}.result h2{margin:5px}.result p{color:var(--muted);font-size:13px;line-height:1.8}
+.bottom{position:fixed;z-index:10;bottom:10px;left:4%;width:92%;max-width:550px;left:50%;transform:translateX(-50%);display:flex;justify-content:space-around;background:#211f3cf2;border:1px solid #ffffff1a;backdrop-filter:blur(18px);border-radius:21px;padding:9px 5px;box-shadow:0 12px 35px #0008}.nav{background:none;color:#aaa6c7;border:0;font-family:inherit;font-size:10px;display:grid;gap:2px;justify-items:center;cursor:pointer}.nav b{font-size:20px}.nav.active{color:var(--orange);font-weight:900}
+footer{text-align:center;color:#77738f;font-size:10px;padding:25px}
+@media(min-width:650px){.cards{grid-template-columns:repeat(4,1fr)}.series-grid{grid-template-columns:repeat(4,1fr)}.hero{padding:42px}.stats{max-width:650px;margin:-20px auto 30px}}
+</style>
+</head>
+<body>
+<div class="ambient"><div class="orb one"></div><div class="orb two"></div></div>
+<header><div class="logo">Drive<span>Up</span> 🚘</div><button class="pill" onclick="alert('قريباً: العربية والفرنسية')">🌐 AR</button></header>
+<main class="wrap">
+<section id="home" class="page active">
+ <div class="hero"><div class="hero-content"><span class="eyebrow">🚦 تعلم السياقة بطريقة ذكية</span><h1>طريقك نحو رخصة السياقة<br>كيبدأ من هنا</h1><p>دروس، علامات المرور، وسلاسل تدريبية من 40 سؤال باش تستعد مزيان لامتحان السياقة بالمغرب.</p><button class="primary" onclick="showPage('series')">اختار سلسلة وابدأ ←</button></div></div>
+ <div class="stats"><div class="stat"><strong>20</strong><small>سلسلة تدريبية</small></div><div class="stat"><strong>40</strong><small>سؤال في كل سلسلة</small></div><div class="stat"><strong>32/40</strong><small>عتبة النجاح المعتمدة هنا</small></div></div>
+ <section class="section"><div class="section-title"><h2>تعلم وتدرب</h2><span>اختار القسم المناسب</span></div><div class="cards">
+ <div class="card" onclick="showPage('series')"><div class="icon">📝</div><h3>سلاسل الامتحان</h3><p>20 سلسلة، كل واحدة فيها 40 سؤال.</p></div>
+ <div class="card" onclick="showPage('lessons')"><div class="icon">📚</div><h3>دروس السياقة</h3><p>قواعد السير والسلوك الآمن.</p></div>
+ <div class="card" onclick="showPage('signs')"><div class="icon">🚦</div><h3>علامات المرور</h3><p>تعرف على الإشارات ومعانيها.</p></div>
+ <div class="card" onclick="showPage('profile')"><div class="icon">🏆</div><h3>نتائجي</h3><p>تبع النقط ديالك والتقدم.</p></div>
+ </div></section>
+ <section class="section"><div class="section-title"><h2>أجواء الطريق</h2><span>Drive safe</span></div><div class="road"><div class="roadcar">🚙</div></div></section>
+</section>
+
+<section id="series" class="page">
+ <div class="section-title"><h2>📋 اختار سلسلة الامتحان</h2><span>20 سلسلة × 40 سؤال</span></div>
+ <div class="panel" style="margin-bottom:14px"><b>طريقة التدريب</b><p class="muted">جاوب على 40 سؤال. كل جواب صحيح بنقطة واحدة. النتيجة كتظهر مباشرة فالنهاية. هاد الأسئلة تدريبية تعليمية، وماشي نسخة رسمية من بنك أسئلة NARSA.</p></div>
+ <div id="seriesGrid" class="series-grid"></div>
+</section>
+
+<section id="exam" class="page">
+ <div class="panel">
+  <div class="exam-head"><div><div class="question-no" id="seriesLabel">السلسلة 1</div><div class="muted" id="counter">السؤال 1 من 40</div></div><button class="pill" onclick="showPage('series')">خروج ✕</button></div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="quizArea"><div class="question" id="question">السؤال</div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><div class="exam-actions"><button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي ←</button></div></div>
+  <div id="resultArea" class="result" style="display:none"></div>
+ </div>
+</section>
+
+<section id="lessons" class="page">
+ <div class="section-title"><h2>📚 دروس السياقة</h2><span>مبادئ أساسية</span></div>
+ <div class="cards">
+ <div class="card"><div class="icon">🚘</div><h3>التحكم في المركبة</h3><p>المقود، المرايا، أحزمة السلامة، والانطلاق والتوقف.</p></div>
+ <div class="card"><div class="icon">↔️</div><h3>الأسبقية</h3><p>احترام علامات الأسبقية وقواعد المرور في التقاطعات.</p></div>
+ <div class="card"><div class="icon">🛣️</div><h3>مسافة الأمان</h3><p>ترك مسافة كافية للتوقف وتفادي الاصطدام.</p></div>
+ <div class="card"><div class="icon">🌧️</div><h3>السياقة في الظروف الصعبة</h3><p>الحذر عند المطر والضباب وضعف الرؤية.</p></div>
+ <div class="card"><div class="icon">🅿️</div><h3>الوقوف والتوقف</h3><p>اختيار مكان آمن واحترام التشوير.</p></div>
+ <div class="card"><div class="icon">🚑</div><h3>الحوادث والإسعاف</h3><p>تأمين المكان وطلب المساعدة وتجنب تعريض الآخرين للخطر.</p></div>
+ </div>
+</section>
+
+<section id="signs" class="page">
+ <div class="section-title"><h2>🚦 علامات مرورية للتعرف</h2><span>أمثلة توضيحية</span></div>
+ <div class="cards">
+ <div class="card"><div class="icon">🛑</div><h3>قف</h3><p>التوقف التام واحترام الأسبقية قبل متابعة السير.</p></div>
+ <div class="card"><div class="icon">⛔</div><h3>ممنوع الدخول</h3><p>منع الدخول من هذا الاتجاه.</p></div>
+ <div class="card"><div class="icon">⚠️</div><h3>خطر</h3><p>الانتباه والاستعداد لاحتمال وجود خطر.</p></div>
+ <div class="card"><div class="icon">🚸</div><h3>ممر الراجلين</h3><p>الانتباه للمشاة واحترام قواعد الأولوية.</p></div>
+ <div class="card"><div class="icon">🚳</div><h3>ممنوع مرور الدراجات</h3><p>منع مرور الدراجات في المقطع المعني.</p></div>
+ <div class="card"><div class="icon">↪️</div><h3>اتجاه إجباري</h3><p>اتباع الاتجاه الذي تفرضه العلامة.</p></div>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <div class="section-title"><h2>🏆 نتائجي</h2><span>تقدمك محفوظ على هذا الجهاز</span></div>
+ <div class="panel"><div class="stats" style="margin:0 0 18px"><div class="stat"><strong id="doneCount">0</strong><small>سلاسل منجزة</small></div><div class="stat"><strong id="bestScore">—</strong><small>أفضل نتيجة</small></div><div class="stat"><strong id="avgScore">—</strong><small>المعدل</small></div></div><div id="history" class="muted">مازال ما كملتي حتى سلسلة. بالتوفيق!</div><button class="secondary" style="margin-top:18px" onclick="resetProgress()">مسح النتائج المحفوظة</button></div>
+</section>
+</main>
+<footer>DriveUp © 2026 · تعلم اليوم، قد بأمان غداً 🚘</footer>
+<nav class="bottom">
+ <button class="nav active" onclick="showPage('home',this)"><b>⌂</b>الرئيسية</button>
+ <button class="nav" onclick="showPage('series',this)"><b>📝</b>السلاسل</button>
+ <button class="nav" onclick="showPage('lessons',this)"><b>📚</b>الدروس</button>
+ <button class="nav" onclick="showPage('signs',this)"><b>🚦</b>العلامات</button>
+ <button class="nav" onclick="showPage('profile',this)"><b>🏆</b>نتائجي</button>
+</nav>
+<script>
+// بنك أولي من 40 سؤالاً تدريبياً. يلزم مراجعته وتوسيعه بمحتوى مغربي موثق قبل اعتباره بنكاً نهائياً.
+const bank = [
+{q:"ما التصرف الصحيح عند الاقتراب من علامة قف؟",a:["التوقف التام ثم التأكد من إمكانية المرور","تخفيف السرعة فقط","استعمال المنبه ومتابعة السير"],c:0,e:"علامة قف تفرض التوقف التام واحترام قواعد الأسبقية."},
+{q:"ماذا يعني الضوء الأحمر في الإشارة الضوئية؟",a:["المرور بحذر","التوقف","زيادة السرعة قبل تغيّره"],c:1,e:"الأحمر يعني التوقف."},
+{q:"لماذا يجب ترك مسافة أمان مع السيارة الأمامية؟",a:["لتسهيل التجاوز دائماً","لتفادي الاصطدام عند الفرملة","للسماح للآخرين بالوقوف"],c:1,e:"مسافة الأمان تمنحك وقتاً ومسافة للتفاعل والتوقف."},
+{q:"ماذا تفعل عندما تقترب من ممر الراجلين؟",a:["تزيد السرعة","تستعمل المنبه باستمرار","تخفف السرعة وتنتبه للمشاة وتحترم الأولوية"],c:2,e:"يجب الانتباه للمشاة واحترام قواعد الأولوية."},
+{q:"عند سماع صفارة سيارة إسعاف قادمة، ماذا تفعل؟",a:["تفسح الطريق بأمان دون خلق خطر","تتبعها عن قرب","تتوقف وسط الطريق مباشرة"],c:0,e:"سهّل مرور مركبات التدخل مع الحفاظ على السلامة."},
+{q:"ما الفائدة الأساسية من حزام السلامة؟",a:["تقليل استهلاك الوقود","الحد من الإصابات عند الاصطدام","زيادة سرعة السيارة"],c:1,e:"حزام السلامة يقلل خطر الإصابة عند الحوادث."},
+{q:"ماذا ينبغي فعله قبل تغيير الاتجاه؟",a:["الانعطاف مباشرة","استعمال المنبه فقط","مراقبة المرايا والنقطة العمياء وإعطاء الإشارة"],c:2,e:"المراقبة والإشارة المسبقة ضروريّتان قبل تغيير الاتجاه."},
+{q:"متى تستعمل أضواء الإشارة؟",a:["قبل الانعطاف أو تغيير المسار بوقت كاف","بعد إتمام الانعطاف","فقط ليلاً"],c:0,e:"أعلم مستعملي الطريق بمناورتك مسبقاً."},
+{q:"ما التصرف الأنسب عند الضباب الكثيف؟",a:["زيادة السرعة للخروج منه","تخفيض السرعة واستعمال الأضواء المناسبة","السير ملاصقاً للمركبة الأمامية"],c:1,e:"خفف السرعة وزد مسافة الأمان واستعمل الإضاءة المناسبة."},
+{q:"إذا انفجر إطار أثناء السير، ما التصرف الأفضل؟",a:["الضغط بقوة على الفرامل","إدارة المقود بعنف","إمساك المقود بثبات وتخفيف السرعة تدريجياً"],c:2,e:"حافظ على السيطرة وتجنب المناورات والفرملة المفاجئة."},
+{q:"ما الذي يجب فعله قبل فتح باب السيارة بجانب الطريق؟",a:["التأكد من عدم اقتراب دراجة أو مركبة","فتح الباب بسرعة","ترك الباب مفتوحاً"],c:0,e:"تحقق من الطريق ومحيط السيارة قبل فتح الباب."},
+{q:"ماذا تفعل إذا بدأت السيارة في الانزلاق على طريق مبلل؟",a:["تفرمل بعنف","تتجنب الحركات المفاجئة وتحافظ على التحكم","تزيد السرعة"],c:1,e:"الهدوء وتجنب المناورات المفاجئة يساعدان على استعادة السيطرة."},
+{q:"ما التصرف الصحيح عند الاقتراب من تقاطع طرق؟",a:["زيادة السرعة","الانشغال بالهاتف","تخفيف السرعة ومراقبة التشوير وحركة السير"],c:2,e:"التقاطعات تتطلب الانتباه واحترام الأسبقية."},
+{q:"هل يجوز استعمال الهاتف المحمول باليد أثناء القيادة؟",a:["لا، لأنه يشتت الانتباه ويخالف قواعد السلامة","نعم عند السرعة المنخفضة","نعم في الازدحام فقط"],c:0,e:"استعمال الهاتف باليد أثناء القيادة خطر وممنوع وفق القواعد."},
+{q:"ماذا تفعل عند اقترابك من دراجة هوائية؟",a:["تمر بمحاذاتها دون ترك مسافة","تترك مسافة جانبية آمنة وتنتبه لحركتها","تضغط على المنبه باستمرار"],c:1,e:"احترام المسافة الجانبية يحمي مستعملي الطريق الضعفاء."},
+{q:"ما التصرف الصحيح عند رؤية طفل قرب الطريق؟",a:["المتابعة بنفس السرعة","زيادة السرعة","تخفيف السرعة والاستعداد للتوقف"],c:2,e:"الأطفال قد يتصرفون بشكل مفاجئ؛ زد الحذر."},
+{q:"ما الذي ينبغي فعله قبل الانطلاق بالسيارة؟",a:["ضبط المقعد والمرايا وربط الحزام","تشغيل الموسيقى فقط","الانطلاق ثم ضبط المرايا"],c:0,e:"التحضير وضبط وضعية القيادة يساهمان في السلامة."},
+{q:"ما الهدف من المرآة الجانبية؟",a:["رؤية الركاب الخلفيين فقط","مراقبة حركة السير بجانب وخلف السيارة","تحديد سرعة المحرك"],c:1,e:"تساعد على مراقبة محيط السيارة، مع ضرورة التحقق من النقطة العمياء."},
+{q:"ماذا تعني علامة المنع؟",a:["وجود مرفق قريب","وجود خطر مؤكد دائماً","فرض منع أو تقييد حسب الرمز"],c:2,e:"علامات المنع تحدد أفعالاً أو حركات ممنوعة."},
+{q:"كيف تتصرف عند الاقتراب من منعرج لا ترى ما بعده؟",a:["تخفف السرعة وتبقى في مسارك","تتجاوز بسرعة","تسير وسط الطريق"],c:0,e:"خفف السرعة ولا تتجاوز إذا كانت الرؤية غير كافية."},
+{q:"ماذا تفعل إذا أبهرتك أضواء مركبة قادمة ليلاً؟",a:["تنظر مباشرة إلى المصابيح","توجه نظرك نحو حافة الطريق اليمنى مع الحفاظ على المسار","تطفئ كل الأضواء"],c:1,e:"تجنب النظر المباشر إلى الضوء المبهر وحافظ على مسارك."},
+{q:"ما التصرف السليم عند الاقتراب من ورش أشغال الطريق؟",a:["تتجاهل العلامات","تتجاوز الحواجز","تخفض السرعة وتتبع التشوير المؤقت"],c:2,e:"التشوير المؤقت ينظم المرور داخل مناطق الأشغال."},
+{q:"لماذا يجب فحص ضغط الإطارات بانتظام؟",a:["للسلامة والثبات وتقليل التآكل","لزيادة صوت المحرك","لتغيير لون الإطار"],c:0,e:"الضغط المناسب يحسن التماسك والتحكم ويقلل مخاطر تلف الإطار."},
+{q:"ماذا تفعل عند الشعور بالنعاس أثناء القيادة؟",a:["تفتح النافذة وتواصل مهما كان","تتوقف في مكان آمن وتأخذ قسطاً من الراحة","ترفع صوت الموسيقى فقط"],c:1,e:"النعاس خطر؛ توقف بأمان وخذ قسطاً من الراحة."},
+{q:"ما التصرف الصحيح عند رؤية حاجز سكة حديد ينزل؟",a:["تمر بسرعة قبل إغلاقه","تلتف حول الحاجز","تتوقف وتحترم الإشارة والحاجز"],c:2,e:"لا تعبر السكة عند إغلاق الحاجز أو صدور إشارة المنع."},
+{q:"ما الذي يجب فعله عند وقوع حادث مع وجود مصابين؟",a:["تأمين المكان وطلب النجدة وتجنب تحريك المصاب إلا عند خطر مباشر","مغادرة المكان فوراً","تجمع الناس حول المصاب"],c:0,e:"أمّن المكان واتصل بالمساعدة وتجنب تعريض المصاب لخطر إضافي."},
+{q:"ما فائدة مسند الرأس في المقعد؟",a:["تزيين المقعد","الحد من إصابات الرقبة عند الاصطدام من الخلف","تثبيت الهاتف"],c:1,e:"ضبط مسند الرأس يقلل خطر إصابة الرقبة."},
+{q:"عند تغيير المسار على الطريق، ما الترتيب السليم؟",a:["تغيير المسار ثم الإشارة","الإشارة فقط دون مراقبة","المراقبة والإشارة والتأكد من خلو المسار ثم المناورة"],c:2,e:"راقب الطريق والنقطة العمياء وأشر قبل تغيير المسار."},
+{q:"ماذا تفعل إذا اقتربت من مركبة متوقفة وقد يفتح بابها؟",a:["تزيد الانتباه وتترك مسافة جانبية مناسبة","تمر ملاصقاً لها","تستعمل الهاتف"],c:0,e:"اترك هامش أمان لاحتمال فتح الأبواب."},
+{q:"ما التصرف الصحيح عند وجود ماء كثير فوق الطريق؟",a:["تمر بسرعة","تخفف السرعة وتتجنب المرور إذا كان العمق غير معروف","تفرمل بقوة وسط الماء"],c:1,e:"الماء قد يخفي الحفر ويؤثر في التحكم؛ لا تخاطر."},
+{q:"ما معنى الخط المتصل في وسط الطريق عادة؟",a:["يمكن تجاوزه دائماً","مخصص للوقوف","يمنع اجتيازه أو قطعه وفق التشوير"],c:2,e:"احترم الخطوط الأرضية وقواعد التجاوز."},
+{q:"متى يكون التجاوز خطيراً؟",a:["عند ضعف الرؤية أو قرب التقاطعات والمنعرجات","عندما يكون الطريق واضحاً ومسموحاً","عندما تكون المركبة متوقفة في مكان آمن"],c:0,e:"لا تتجاوز إذا كانت الرؤية أو المسافة غير كافيتين أو كان التجاوز ممنوعاً."},
+{q:"ماذا تفعل عند اقترابك من حافلة توقفت لنزول الركاب؟",a:["تمر بسرعة دون انتباه","تخفف السرعة وتنتبه للركاب الذين قد يعبرون","تستعمل المنبه وتواصل"],c:1,e:"قد يظهر الركاب أمام الحافلة؛ خفف السرعة واستعد للتوقف."},
+{q:"ما التصرف السليم عند سماع صوت غير عادي في السيارة؟",a:["تتجاهله دائماً","تزيد السرعة","تتوقف في مكان آمن وتفحص السبب أو تطلب المساعدة"],c:2,e:"الأصوات غير العادية قد تشير إلى عطل يستوجب الفحص."},
+{q:"لماذا يجب احترام علامات تحديد السرعة؟",a:["لأنها تراعي ظروف الطريق والسلامة","لأنها اقتراح اختياري دائماً","لأنها تخص الشاحنات فقط"],c:0,e:"احترام السرعة المحددة يقلل مخاطر الحوادث."},
+{q:"ما التصرف الصحيح عند الاقتراب من ممر للراجلين مع وجود مشاة يعبرون؟",a:["استعمال المنبه لإبعادهم","التوقف وإفساح المجال وفق قواعد الأولوية","المرور بسرعة قبلهم"],c:1,e:"احترم أولوية المشاة عند العبور."},
+{q:"كيف ينبغي نقل الأطفال في السيارة؟",a:["في حضن شخص بالغ","دون حزام في المقعد الأمامي","باستعمال وسائل التثبيت المناسبة لأعمارهم وأحجامهم"],c:2,e:"استعمل مقاعد أو وسائل تثبيت مناسبة للأطفال."},
+{q:"ما التصرف الصحيح عند تعطل السيارة على الطريق؟",a:["إبعادها قدر الإمكان إلى مكان آمن وتنبيه مستعملي الطريق","تركها وسط المسار دون تنبيه","الوقوف خلفها في مسار السير"],c:0,e:"أمّن مكان التوقف ونبّه الآخرين وفق قواعد السلامة."},
+{q:"لماذا لا ينبغي القيادة تحت تأثير الكحول أو المخدرات؟",a:["لأنها تحسن التركيز","لأنها تضعف الإدراك ورد الفعل والتحكم","لأنها تؤثر فقط على الرؤية ليلاً"],c:1,e:"المواد المؤثرة تضعف القدرة على القيادة وتشكل خطراً جسيماً."},
+{q:"ماذا تفعل عندما تكون الإشارة الضوئية لا تعمل؟",a:["تعتبر الطريق لك دائماً","تسرع لعبور التقاطع","تتوخى الحذر وتتبع التشوير وقواعد الأولوية المعمول بها"],c:2,e:"تعامل مع التقاطع بحذر واتبع العلامات وقواعد الأولوية."},
+{q:"ما التصرف الأفضل عند قيادة السيارة ليلاً في طريق غير مضاء؟",a:["استعمال الأضواء المناسبة وتخفيض السرعة حسب الرؤية","القيادة دون أضواء","استعمال الضوء العالي دائماً حتى مع وجود مركبات مقابلة"],c:0,e:"اختر الإضاءة المناسبة ولا تُبهر مستعملي الطريق الآخرين."}
+];
+const PASS=32, SERIES=20, PER_SERIES=40;
+let currentSeries=1, currentIndex=0, score=0, selected=false, currentQuestions=[];
+let historyData={};
+try{historyData=JSON.parse(localStorage.getItem('driveup_results')||'{}')}catch(e){historyData={}}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));if(btn)btn.classList.add('active');else{let idx={home:0,series:1,lessons:2,signs:3,profile:4}[id];document.querySelectorAll('.nav')[idx]?.classList.add('active')}window.scrollTo({top:0,behavior:'smooth'});if(id==='profile')renderProfile()}
+function buildSeries(){let el=document.getElementById('seriesGrid');el.innerHTML='';for(let i=1;i<=SERIES;i++){let r=historyData[i];let b=document.createElement('button');b.className='series';b.innerHTML=`<span class="num">${String(i).padStart(2,'0')}</span><b>السلسلة ${i}</b><small>${r?'آخر نتيجة: '+r.score+'/40':'40 سؤالاً تدريبياً'}</small>`;b.onclick=()=>startSeries(i);el.appendChild(b)}}
+function startSeries(n){currentSeries=n;currentIndex=0;score=0;selected=false;currentQuestions=[...bank].sort(()=>Math.random()-.5);document.getElementById('seriesLabel').textContent='السلسلة '+n;document.getElementById('quizArea').style.display='block';document.getElementById('resultArea').style.display='none';showPage('exam');renderQuestion()}
+function renderQuestion(){let q=currentQuestions[currentIndex];selected=false;document.getElementById('counter').textContent=`السؤال ${currentIndex+1} من ${PER_SERIES}`;document.getElementById('bar').style.width=((currentIndex)/PER_SERIES*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('nextBtn').disabled=true;document.getElementById('nextBtn').textContent=currentIndex===PER_SERIES-1?'عرض النتيجة':'السؤال التالي ←';let a=document.getElementById('answers');a.innerHTML='';q.a.forEach((v,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=['أ','ب','ج'][i]+' — '+v;b.onclick=()=>chooseAnswer(i,b);a.appendChild(b)})}
+function chooseAnswer(i,btn){if(selected)return;selected=true;let q=currentQuestions[currentIndex];document.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});if(i===q.c){score++;document.getElementById('feedback').textContent='✓ جواب صحيح. '+q.e}else{btn.classList.add('wrong');document.getElementById('feedback').textContent='✕ جواب غير صحيح. '+q.e}document.getElementById('nextBtn').disabled=false}
+function nextQuestion(){if(!selected)return;if(currentIndex<PER_SERIES-1){currentIndex++;renderQuestion()}else{finishSeries()}}
+function finishSeries(){let passed=score>=PASS;historyData[currentSeries]={score,passed,date:new Date().toLocaleDateString('fr-MA')};try{localStorage.setItem('driveup_results',JSON.stringify(historyData))}catch(e){}document.getElementById('quizArea').style.display='none';document.getElementById('bar').style.width='100%';let r=document.getElementById('resultArea');r.style.display='block';r.innerHTML=`<div class="big">${score}/40</div><h2>${passed?'مبروك! نتيجة النجاح 🎉':'واصل التدريب 💪'}</h2><p>${passed?'حصلت على 32 نقطة أو أكثر في هذا التدريب.':'خاصك 32 جواباً صحيحاً على الأقل لتحقيق عتبة النجاح التدريبية.'}<br>الأجوبة الصحيحة: ${score} · الخاطئة: ${40-score}</p><div class="exam-actions"><button class="primary" onclick="startSeries(${currentSeries})">إعادة السلسلة</button><button class="secondary" onclick="showPage('series')">اختيار سلسلة أخرى</button></div>`;buildSeries()}
+function renderProfile(){let vals=Object.values(historyData);document.getElementById('doneCount').textContent=vals.length;document.getElementById('bestScore').textContent=vals.length?Math.max(...vals.map(x=>x.score))+'/40':'—';document.getElementById('avgScore').textContent=vals.length?Math.round(vals.reduce((s,x)=>s+x.score,0)/vals.length)+'/40':'—';let h=document.getElementById('history');h.innerHTML=vals.length?Object.entries(historyData).sort((a,b)=>Number(a[0])-Number(b[0])).map(([n,r])=>`<div style="padding:9px 0;border-bottom:1px solid #ffffff15">السلسلة ${n} — <b style="color:${r.passed?'#69e0c0':'#ffad69'}">${r.score}/40</b> · ${r.passed?'ناجح':'تحتاج للمراجعة'} <small>(${r.date||''})</small></div>`).join(''):'مازال ما كملتي حتى سلسلة. بالتوفيق!'}
+function resetProgress(){if(confirm('واش متأكد بغيتي تمسح جميع النتائج؟')){historyData={};localStorage.removeItem('driveup_results');renderProfile();buildSeries()}}
+buildSeries();renderProfile();
+</script>
+</body>
+</html>
