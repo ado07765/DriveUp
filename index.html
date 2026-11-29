@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveUp - تعليم السياقة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#101d35;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;color:#39d5a0}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#10213d,#176b68);color:white}
+.hero h1{font-size:35px}
+.hero p{font-size:17px;line-height:1.8}
+.btn{background:#35d6a0;color:#10213d;padding:14px 25px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+section{padding:35px 7%;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:25px;border-radius:16px;box-shadow:0 4px 18px #0000000c}
+.card h3{color:#087e70}
+.card p{line-height:1.7;color:#657085}
+footer{background:#101d35;color:white;text-align:center;padding:25px}
+#quiz{display:none;background:white;padding:25px;border-radius:15px;max-width:550px;margin:20px auto}
+.answer{display:block;width:100%;padding:13px;margin:10px 0;border:1px solid #ddd;border-radius:9px;background:#f5f7fb;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DriveUp 🚗</div>
+<nav><a href="#home">الرئيسية</a><a href="#lessons">الدروس</a><a href="#test">الاختبارات</a></nav>
+</header>
+
+<div class="hero" id="home">
+<h1>تعلم السياقة بطريقة ذكية!</h1>
+<p>منصة DriveUp لمساعدتك على تعلم قانون السير المغربي<br>والاستعداد لاجتياز امتحان رخصة السياقة.</p>
+<button class="btn" onclick="document.getElementById('lessons').scrollIntoView()">ابدأ التعلم الآن</button>
+</div>
+
+<section id="lessons">
+<h2>ماذا ستتعلم معنا؟</h2>
+<div class="cards">
+<div class="card"><h3>🚦 علامات المرور</h3><p>تعرف على علامات التشوير وقواعد الطريق.</p></div>
+<div class="card"><h3>📚 دروس قانون السير</h3><p>تعلم قواعد السير بطريقة مبسطة.</p></div>
+<div class="card"><h3>📝 اختبارات تجريبية</h3><p>اختبر معلوماتك وحضر للامتحان.</p></div>
+</div>
+</section>
+
+<section id="test">
+<h2>اختبر معلوماتك</h2>
+<p>جرب أول سؤال في قانون السير:</p>
+<div id="quiz" style="display:block">
+<h3>ماذا يعني الضوء الأحمر في إشارة المرور؟</h3>
+<button class="answer" onclick="check(false)">المرور بحذر</button>
+<button class="answer" onclick="check(true)">التوقف الإجباري</button>
+<button class="answer" onclick="check(false)">زيادة السرعة</button>
+<p id="result"></p>
+</div>
+</section>
+
+<footer>
+<p>DriveUp © 2026</p>
+<p>تعلم اليوم، قد بثقة غداً 🚗</p>
+</footer>
+
+<script>
+function check(correct){
+document.getElementById('result').innerText =
+correct ? '✅ إجابة صحيحة! أحسنت.' : '❌ إجابة خاطئة، حاول مرة أخرى.';
+}
+</script>
+</body>
+</html>
