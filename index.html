@@ -4,70 +4,164 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DriveUp - تعليم السياقة</title>
+<meta name="theme-color" content="#101d35">
+<title>DriveUp - تعلم السياقة</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
-header{background:#101d35;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:#101d35;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .logo{font-size:27px;font-weight:bold;color:#39d5a0}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#10213d,#176b68);color:white}
-.hero h1{font-size:35px}
-.hero p{font-size:17px;line-height:1.8}
-.btn{background:#35d6a0;color:#10213d;padding:14px 25px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
-section{padding:35px 7%;text-align:center}
+nav{display:flex;align-items:center;gap:15px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.lang{background:#39d5a0;border:0;border-radius:8px;padding:10px 15px;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#10213d,#087e70);color:white}
+.hero h1{font-size:36px}
+.hero p{font-size:18px;line-height:1.9}
+.btn{background:#35d6a0;color:#10213d;padding:14px 24px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+section{padding:40px 6%;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:white;padding:25px;border-radius:16px;box-shadow:0 4px 18px #0000000c}
+.card{background:white;padding:25px;border-radius:17px;box-shadow:0 4px 18px #0000000c}
 .card h3{color:#087e70}
-.card p{line-height:1.7;color:#657085}
+.card p{color:#657085;line-height:1.8}
+#quiz{background:white;padding:25px;border-radius:16px;max-width:600px;margin:20px auto;box-shadow:0 4px 18px #0000000c}
+.answer{display:block;width:100%;padding:14px;margin:12px 0;border:1px solid #ddd;border-radius:9px;background:#f5f7fb;cursor:pointer;font-size:16px}
+.answer:hover{border-color:#35d6a0}
+#result{font-weight:bold;line-height:1.8}
 footer{background:#101d35;color:white;text-align:center;padding:25px}
-#quiz{display:none;background:white;padding:25px;border-radius:15px;max-width:550px;margin:20px auto}
-.answer{display:block;width:100%;padding:13px;margin:10px 0;border:1px solid #ddd;border-radius:9px;background:#f5f7fb;cursor:pointer}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">DriveUp 🚗</div>
-<nav><a href="#home">الرئيسية</a><a href="#lessons">الدروس</a><a href="#test">الاختبارات</a></nav>
+<div class="logo">🚗 DriveUp</div>
+<nav>
+<a href="#home" data-ar="الرئيسية" data-fr="Accueil">الرئيسية</a>
+<a href="#lessons" data-ar="الدروس" data-fr="Leçons">الدروس</a>
+<a href="#test" data-ar="الاختبارات" data-fr="Tests">الاختبارات</a>
+<button class="lang" onclick="toggleLang()">FR / AR</button>
+</nav>
 </header>
 
 <div class="hero" id="home">
-<h1>تعلم السياقة بطريقة ذكية!</h1>
-<p>منصة DriveUp لمساعدتك على تعلم قانون السير المغربي<br>والاستعداد لاجتياز امتحان رخصة السياقة.</p>
-<button class="btn" onclick="document.getElementById('lessons').scrollIntoView()">ابدأ التعلم الآن</button>
+<h1 data-ar="تعلم السياقة بطريقة ذكية!" data-fr="Apprenez à conduire intelligemment !">تعلم السياقة بطريقة ذكية!</h1>
+<p data-ar="منصة DriveUp لمساعدتك على تعلم قانون السير المغربي والاستعداد لامتحان رخصة السياقة."
+data-fr="DriveUp vous aide à apprendre le code de la route marocain et à préparer votre examen de conduite.">
+منصة DriveUp لمساعدتك على تعلم قانون السير المغربي والاستعداد لامتحان رخصة السياقة.
+</p>
+<button class="btn" onclick="document.getElementById('lessons').scrollIntoView()" data-ar="ابدأ التعلم الآن" data-fr="Commencer maintenant">ابدأ التعلم الآن</button>
 </div>
 
 <section id="lessons">
-<h2>ماذا ستتعلم معنا؟</h2>
+<h2 data-ar="ماذا ستتعلم معنا؟" data-fr="Que pouvez-vous apprendre ?">ماذا ستتعلم معنا؟</h2>
 <div class="cards">
-<div class="card"><h3>🚦 علامات المرور</h3><p>تعرف على علامات التشوير وقواعد الطريق.</p></div>
-<div class="card"><h3>📚 دروس قانون السير</h3><p>تعلم قواعد السير بطريقة مبسطة.</p></div>
-<div class="card"><h3>📝 اختبارات تجريبية</h3><p>اختبر معلوماتك وحضر للامتحان.</p></div>
+<div class="card">
+<h3 data-ar="🚦 علامات المرور" data-fr="🚦 Panneaux de signalisation">🚦 علامات المرور</h3>
+<p data-ar="تعرف على علامات التشوير وقواعد الطريق." data-fr="Découvrez les panneaux et les règles de circulation.">تعرف على علامات التشوير وقواعد الطريق.</p>
+</div>
+<div class="card">
+<h3 data-ar="📚 دروس قانون السير" data-fr="📚 Leçons du code">📚 دروس قانون السير</h3>
+<p data-ar="تعلم قواعد السير بطريقة سهلة ومبسطة." data-fr="Apprenez facilement les règles de circulation.">تعلم قواعد السير بطريقة سهلة ومبسطة.</p>
+</div>
+<div class="card">
+<h3 data-ar="📝 اختبارات تجريبية" data-fr="📝 Tests pratiques">📝 اختبارات تجريبية</h3>
+<p data-ar="اختبر معلوماتك واستعد للامتحان." data-fr="Testez vos connaissances et préparez votre examen.">اختبر معلوماتك واستعد للامتحان.</p>
+</div>
 </div>
 </section>
 
 <section id="test">
-<h2>اختبر معلوماتك</h2>
-<p>جرب أول سؤال في قانون السير:</p>
-<div id="quiz" style="display:block">
-<h3>ماذا يعني الضوء الأحمر في إشارة المرور؟</h3>
-<button class="answer" onclick="check(false)">المرور بحذر</button>
-<button class="answer" onclick="check(true)">التوقف الإجباري</button>
-<button class="answer" onclick="check(false)">زيادة السرعة</button>
+<h2 data-ar="اختبر معلوماتك" data-fr="Testez vos connaissances">اختبر معلوماتك</h2>
+<p data-ar="سؤال تجريبي في قانون السير" data-fr="Question pratique du code de la route">سؤال تجريبي في قانون السير</p>
+<div id="quiz">
+<h3 id="question">ماذا يعني الضوء الأحمر في إشارة المرور؟</h3>
+<div id="answers"></div>
 <p id="result"></p>
+<button class="btn" onclick="nextQuestion()" id="next" style="display:none" data-ar="السؤال التالي" data-fr="Question suivante">السؤال التالي</button>
 </div>
 </section>
 
 <footer>
-<p>DriveUp © 2026</p>
-<p>تعلم اليوم، قد بثقة غداً 🚗</p>
+<h3>🚗 DriveUp</h3>
+<p data-ar="تعلم اليوم، قد بثقة غداً" data-fr="Apprenez aujourd'hui, conduisez avec confiance demain">تعلم اليوم، قد بثقة غداً</p>
+<p>© 2026 DriveUp</p>
 </footer>
 
 <script>
-function check(correct){
-document.getElementById('result').innerText =
-correct ? '✅ إجابة صحيحة! أحسنت.' : '❌ إجابة خاطئة، حاول مرة أخرى.';
+let lang="ar";
+let current=0;
+const questions=[
+{
+ar:"ماذا يعني الضوء الأحمر في إشارة المرور؟",
+fr:"Que signifie le feu rouge ?",
+answersAr:["المرور بحذر","التوقف الإجباري","زيادة السرعة"],
+answersFr:["Passer avec prudence","Arrêt obligatoire","Accélérer"],
+correct:1,
+exAr:"الضوء الأحمر يعني وجوب التوقف.",
+exFr:"Le feu rouge signifie l'arrêt obligatoire."
+},
+{
+ar:"ماذا يجب عليك فعله عند علامة قف؟",
+fr:"Que devez-vous faire devant un panneau STOP ?",
+answersAr:["التوقف التام","زيادة السرعة","التزمين فقط"],
+answersFr:["Marquer un arrêt complet","Accélérer","Ralentir seulement"],
+correct:0,
+exAr:"يجب التوقف التام واحترام حق الأسبقية.",
+exFr:"Vous devez marquer un arrêt complet et respecter la priorité."
+},
+{
+ar:"متى يجب استعمال حزام السلامة؟",
+fr:"Quand faut-il porter la ceinture de sécurité ?",
+answersAr:["داخل المدينة فقط","في جميع الرحلات","في الطريق السيار فقط"],
+answersFr:["En ville uniquement","À chaque trajet","Sur autoroute uniquement"],
+correct:1,
+exAr:"يجب استعمال حزام السلامة وفق القواعد المعمول بها.",
+exFr:"La ceinture doit être portée conformément aux règles en vigueur."
 }
+];
+
+function renderQuestion(){
+let q=questions[current];
+document.getElementById("question").textContent=lang==="ar"?q.ar:q.fr;
+let answers=lang==="ar"?q.answersAr:q.answersFr;
+document.getElementById("answers").innerHTML="";
+answers.forEach((a,i)=>{
+let b=document.createElement("button");
+b.className="answer";
+b.textContent=a;
+b.onclick=()=>checkAnswer(i);
+document.getElementById("answers").appendChild(b);
+});
+document.getElementById("result").textContent="";
+document.getElementById("next").style.display="none";
+}
+
+function checkAnswer(i){
+let q=questions[current];
+let correct=i===q.correct;
+document.getElementById("result").textContent=
+(correct?"✅ ":"❌ ")+
+(correct?(lang==="ar"?"إجابة صحيحة! ":"Bonne réponse ! "):(lang==="ar"?"إجابة خاطئة. ":"Mauvaise réponse. "))+
+(lang==="ar"?q.exAr:q.exFr);
+document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+document.getElementById("next").style.display="inline-block";
+}
+
+function nextQuestion(){
+current=(current+1)%questions.length;
+renderQuestion();
+}
+
+function toggleLang(){
+lang=lang==="ar"?"fr":"ar";
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-ar]").forEach(el=>{
+el.textContent=el.dataset[lang];
+});
+renderQuestion();
+}
+
+renderQuestion();
 </script>
 </body>
 </html>
